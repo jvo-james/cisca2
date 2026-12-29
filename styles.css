@@ -71,3 +71,7 @@ body.drawer-open{overflow:hidden}
 }
 
 .footer-brand img{width:100px;height:82px;object-fit:contain;object-position:left center}
+
+/* Header wordmark: text-only brand treatment. */
+.brand-mark{font-family:var(--font);font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+@media(max-width:640px){.brand-mark{font-size:11px;letter-spacing:.07em}}

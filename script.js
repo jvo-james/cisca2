@@ -17,7 +17,7 @@ function header(){
  target.innerHTML=`<header class="site-header" id="main-header">
   <button class="mobile-menu-button" id="mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   <nav class="nav-left" aria-label="Primary navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="shop.html">Shop</a><a href="academy.html">Academy</a><a href="lookbook.html">Lookbook</a></nav>
-  <a class="brand-mark" href="index.html" aria-label="Cisca Makeovers home"><img src="${image("logo")}" alt="Cisca Makeovers"></a>
+  <a class="brand-mark" href="index.html" aria-label="Cisca Makeovers home">Cisca Makeovers</a>
   <nav class="nav-right" aria-label="Secondary navigation"><a class="desktop-link" href="about.html">Our story</a><a class="desktop-link" href="contact.html">Contact</a><a class="button button-dark header-book" href="booking.html">Book now</a></nav>
  </header>
  <div class="drawer-scrim" id="drawer-scrim"></div>

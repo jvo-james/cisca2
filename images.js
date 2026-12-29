@@ -1,6 +1,6 @@
 /* Cisca Makeovers image directory. Brand photography is stored locally in images/brand. */
 export const images = {
-  logo: "images/brand/logo.webp",
+  logo: "images/brand/logo-transparent.png",
   homeHero: "images/brand/hero.jpeg",
   homeHeroDetail: "images/brand/detail-01.webp",
   homeMakeup: "images/brand/makeup.webp",
@@ -21,7 +21,7 @@ export const images = {
   serviceBrows: "images/brand/brows.webp",
   aboutOwner: "images/brand/cisca1.jpeg",
   aboutStudio: "images/brand/studio.webp",
-  academy: "images/brand/classroom.webp",
+  academy: "images/brand/studio.webp",
   academyClass: "images/brand/classroom-02.webp",
   booking: "images/brand/hero.jpeg",
   contact: "images/brand/photoshoot.webp",
@@ -59,7 +59,7 @@ export const images = {
   gallery26: "images/brand/hair.webp",
   gallery27: "images/brand/hero.jpeg",
   gallery28: "images/brand/lashes.webp",
-  gallery29: "images/brand/logo.webp",
+  gallery29: "images/brand/logo-transparent.png",
   gallery30: "images/brand/look-01.webp",
   gallery31: "images/brand/look-02.webp",
   gallery32: "images/brand/look-03.webp",
