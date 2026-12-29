@@ -15,21 +15,21 @@ const image = (key)=>images[key] || images.homeHero;
 function header(){
  const target=$("#site-header"); if(!target)return;
  target.innerHTML=`<header class="site-header" id="main-header">
-  <button class="mobile-menu-button" id="mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-  <nav class="nav-left" aria-label="Primary navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="shop.html">Shop</a><a href="academy.html">Academy</a><a href="lookbook.html">Lookbook</a></nav>
-  <a class="brand-mark" href="index.html" aria-label="Cisca Makeovers home">Cisca Makeovers</a>
+  <button class="mobile-menu-button" id="mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav-left" aria-label="Primary navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="shop.html">Shop</a><a href="academy.html">Training</a><a href="lookbook.html">Lookbook</a></nav>
+  <a class="brand-mark" href="index.html" aria-label="Cisca Makeovers home"><span class="brand-cisca">CISCA</span><span class="brand-makeovers">MAKEOVERS</span></a>
   <nav class="nav-right" aria-label="Secondary navigation"><a class="desktop-link" href="about.html">Our story</a><a class="desktop-link" href="contact.html">Contact</a><a class="button button-dark header-book" href="booking.html">Book now</a></nav>
  </header>
  <div class="drawer-scrim" id="drawer-scrim"></div>
  <aside class="mobile-drawer" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
   <div class="drawer-top"><span>MENU</span><button type="button" id="drawer-close" aria-label="Close navigation">×</button></div>
-  <a href="index.html"><span>01</span>Home</a><a href="services.html"><span>02</span>Services</a><a href="academy.html"><span>03</span>Academy</a><a href="lookbook.html"><span>04</span>Lookbook</a><a href="about.html"><span>05</span>Our story</a><a href="contact.html"><span>06</span>Contact</a><a href="shop.html"><span>07</span>Shop</a>
-  <a class="drawer-book" href="booking.html">Book an appointment <span>↗</span></a>
+  <a href="index.html">Home</a><a href="services.html">Services</a><a href="academy.html">Training</a><a href="lookbook.html">Lookbook</a><a href="about.html">Our story</a><a href="contact.html">Contact</a><a href="shop.html">Shop</a>
+  <a class="drawer-book" href="booking.html">Book an appointment</a>
   <p class="drawer-foot">CISCA MAKEOVERS · GHANA</p>
  </aside>`;
  const head=$("#main-header"), menu=$("#mobile-menu"), scrim=$("#drawer-scrim"), toggle=$("#mobile-menu-toggle");
- const close=()=>{menu.classList.remove("open");scrim.classList.remove("open");menu.setAttribute("aria-hidden","true");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation");toggle.innerHTML='<i class="fa-solid fa-bars"></i>';document.body.classList.remove("drawer-open")};
- const open=()=>{menu.classList.add("open");scrim.classList.add("open");menu.setAttribute("aria-hidden","false");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Close navigation");toggle.innerHTML='<i class="fa-solid fa-xmark"></i>';document.body.classList.add("drawer-open")};
+ const close=()=>{menu.classList.remove("open");scrim.classList.remove("open");menu.setAttribute("aria-hidden","true");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation");toggle.innerHTML="<span></span><span></span><span></span>";document.body.classList.remove("drawer-open")};
+ const open=()=>{menu.classList.add("open");scrim.classList.add("open");menu.setAttribute("aria-hidden","false");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Close navigation");toggle.innerHTML="<span></span><span></span><span></span>";document.body.classList.add("drawer-open")};
  toggle.addEventListener("click",()=>menu.classList.contains("open")?close():open());
  scrim.addEventListener("click",close);$("#drawer-close").addEventListener("click",close);
  menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));
@@ -39,7 +39,7 @@ function header(){
 }
 function footer(){
  const target=$("#site-footer");if(!target)return;
- target.innerHTML=`<footer class="site-footer"><div class="footer-top"><div><a class="footer-brand" href="index.html" aria-label="Cisca Makeovers home"><img src="${image("logo")}" alt="Cisca Makeovers"></a><p class="footer-intro">Beauty services, practical education and the little things that make getting ready feel good.</p></div><div class="footer-col"><h4>Find your thing</h4><a href="services.html">Beauty Studio</a><a href="academy.html">Cisca Academy</a><a href="shop.html">Beauty Shop</a><a href="lookbook.html">Lookbook</a></div><div class="footer-col"><h4>Say hello</h4><a href="tel:0594186445">059 418 6445</a><a href="https://wa.me/233594186445" target="_blank" rel="noreferrer">WhatsApp us</a><a href="mailto:hello@ciscamakeovers.com">Email Cisca</a></div><div class="footer-col"><h4>Follow along</h4><a href="https://instagram.com/cisca.makeovers" target="_blank" rel="noreferrer">Instagram <i class="fa-brands fa-instagram"></i></a><a href="https://youtube.com/@Cisca.makeovers" target="_blank" rel="noreferrer">YouTube</a><a href="https://pinterest.com/CiscaMakeovers" target="_blank" rel="noreferrer">Pinterest</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Cisca Makeovers</span><span>Made with care in Ghana</span></div></footer>`;
+ target.innerHTML=`<footer class="site-footer"><div class="footer-top"><div><a class="footer-brand" href="index.html" aria-label="Cisca Makeovers home"><img src="${image("logo")}" alt="Cisca Makeovers"></a><p class="footer-intro">Beauty services, practical education and the little things that make getting ready feel good.</p></div><div class="footer-col"><h4>Find your thing</h4><a href="services.html">Beauty Studio</a><a href="academy.html">Cisca Makeovers Training</a><a href="shop.html">Beauty Shop</a><a href="lookbook.html">Lookbook</a></div><div class="footer-col"><h4>Say hello</h4><a href="tel:0594186445">059 418 6445</a><a href="https://wa.me/233594186445" target="_blank" rel="noreferrer">WhatsApp us</a><a href="mailto:hello@ciscamakeovers.com">Email Cisca</a></div><div class="footer-col"><h4>Follow along</h4><a href="https://instagram.com/cisca.makeovers" target="_blank" rel="noreferrer">Instagram <i class="fa-brands fa-instagram"></i></a><a href="https://youtube.com/@Cisca.makeovers" target="_blank" rel="noreferrer">YouTube</a><a href="https://pinterest.com/CiscaMakeovers" target="_blank" rel="noreferrer">Pinterest</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Cisca Makeovers</span><span>Made with care in Ghana</span></div></footer>`;
 }
 function applyImages(){ $$("[data-image]").forEach(el=>{const key=el.dataset.image;if(image(key))el.src=image(key)}); }
 function menuHover(){const img=$("#menu-photo");if(!img)return;$$("[data-menu-image]").forEach(link=>{link.addEventListener("mouseenter",()=>img.src=image(link.dataset.menuImage));link.addEventListener("focus",()=>img.src=image(link.dataset.menuImage));});}
@@ -65,8 +65,8 @@ function renderLookbook(){
   ["gallery07","Beauty looks"],
   ["gallery08","Beauty looks"],
   ["gallery09","Beauty looks"],
-  ["gallery10","Academy"],
-  ["gallery11","Academy"],
+  ["gallery10","Training"],
+  ["gallery11","Training"],
   ["gallery12","Beauty looks"],
   ["gallery13","Beauty looks"],
   ["gallery14","Beauty looks"],
@@ -102,7 +102,7 @@ function renderLookbook(){
   ["gallery45","Photoshoot"],
   ["gallery46","Studio"]
  ];
- const cats=["All","Beauty looks","Cisca","Studio","Academy","Bridal","Birthday","Graduation","Engagement","Photoshoot","Hair","Brows","Lashes","Makeup","Nails"];
+ const cats=["All","Beauty looks","Cisca","Studio","Training","Bridal","Birthday","Graduation","Engagement","Photoshoot","Hair","Brows","Lashes","Makeup","Nails"];
  const tabs=$("#lookbook-tabs"), modal=$("#lookbook-modal");tabs.innerHTML=cats.map((c,i)=>`<button class="category-tab ${i===0?"active":""}" data-look-category="${c}">${c}</button>`).join("");
  function show(k,c,i){$("#lookbook-modal-image").src=image(k);$("#lookbook-modal-image").alt=`${c} look from Cisca Makeovers`;$("#lookbook-modal-category").textContent=c;$("#lookbook-modal-title").textContent=["A look to remember","A little Cisca magic","One of our favourite looks"][i%3];modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");}
  function close(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");}
@@ -111,14 +111,26 @@ function renderLookbook(){
  grid.addEventListener("click",e=>{const tile=e.target.closest(".lookbook-tile");if(tile)show(tile.dataset.lookKey,tile.dataset.lookCat,Number(tile.dataset.lookIndex));});
  modal?.querySelector(".modal-close")?.addEventListener("click",close);modal?.addEventListener("click",e=>{if(e.target===modal)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});paint();
 }
+function productSpotlight(){
+ const track=$("#product-spotlight"), dots=$("#spotlight-dots");
+ if(!track||!dots)return;
+ const cards=$$(".spotlight-card",track), buttons=$$("button",dots);let active=0;
+ const setActive=(index,scroll=true)=>{active=(index+cards.length)%cards.length;buttons.forEach((b,i)=>b.classList.toggle("active",i===active));cards.forEach((c,i)=>c.classList.toggle("active",i===active));if(scroll&&window.matchMedia("(max-width:760px)").matches)cards[active].scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});};
+ $("#spotlight-prev")?.addEventListener("click",()=>setActive(active-1));
+ $("#spotlight-next")?.addEventListener("click",()=>setActive(active+1));
+ buttons.forEach((b,i)=>b.addEventListener("click",()=>setActive(i)));
+ let scrollTimer;track.addEventListener("scroll",()=>{if(!window.matchMedia("(max-width:760px)").matches)return;clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{const center=track.getBoundingClientRect().left+track.clientWidth/2;let nearest=0,dist=Infinity;cards.forEach((card,i)=>{const r=card.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-center);if(d<dist){dist=d;nearest=i}});setActive(nearest,false)},70)},{passive:true});
+ setActive(0,false);
+}
+
 function booking(){
  const form=$("#booking-form");if(!form)return;
  const services=[
- ["Natural Glam","Makeup",180,75,"A fresh, polished makeup look that keeps your features feeling like you.","homeMakeup"], ["Soft Glam","Makeup",220,90,"Soft definition, beautiful skin and a little extra polish.","homeBeautyWall"], ["Bold Glam","Makeup",250,105,"A more defined, statement-making finish for your big entrance.","lookbook01"], ["Bridal Makeup","Makeup",600,120,"A considered bridal look for your special day.","lookbook04"],
- ["Classic Lash Set","Lashes",100,90,"A natural lash enhancement with individual extensions.","homeLashes"],["Hybrid Lash Set","Lashes",140,105,"A blend of classic and volume for added texture.","lookbook07"],["Volume Lash Set","Lashes",180,120,"A fuller, fluffy lash look with more density.","homeLashes"],
- ["Brow Shaping","Brows",50,30,"A tidy shape that works with your natural brow line.","homeBrows"],["Brow Tint","Brows",100,45,"Add definition and depth to your brows with tint.","homeBrows"],["Microshading / Ombré","Brows",350,150,"A semi-permanent brow finish with a soft shaded effect.","homeBrows"],
- ["Closure Install","Hair",100,90,"A neat closure installation and finishing.","homeHair"],["Frontal Install","Hair",150,120,"A frontal installation with careful blending and styling.","homeHair"],["Hair Curling","Hair",80,60,"Beautiful curls to finish your look.","serviceHair"],
- ["Gel Polish","Nails",50,45,"A glossy gel polish finish.","homeNails"],["Short Acrylic Set","Nails",150,105,"A short acrylic set shaped and finished to your preference.","homeNails"],["Medium Acrylic Set","Nails",170,120,"A medium-length acrylic set with a polished finish.","homeNails"]
+ ["Natural Glam","Makeup",180,75,"A fresh, polished makeup look that keeps your features feeling like you.","homeMakeup"], ["Soft Glam","Makeup",220,90,"Soft definition, beautiful skin and a little extra polish.","lookbook05"], ["Bold Glam","Makeup",250,105,"A more defined, statement-making finish for your big entrance.","lookbook01"], ["Bridal Makeup","Makeup",600,120,"A considered bridal look for your special day.","lookbook06"],
+ ["Classic Lash Set","Lashes",100,90,"A natural lash enhancement with individual extensions.","homeLashes"],["Hybrid Lash Set","Lashes",140,105,"A blend of classic and volume for added texture.","lookbook07"],["Volume Lash Set","Lashes",180,120,"A fuller, fluffy lash look with more density.","lookbook08"],
+ ["Brow Shaping","Brows",50,30,"A tidy shape that works with your natural brow line.","homeBrows"],["Brow Tint","Brows",100,45,"Add definition and depth to your brows with tint.","lookbook09"],["Microshading / Ombré","Brows",350,150,"A semi-permanent brow finish with a soft shaded effect.","lookbook10"],
+ ["Closure Install","Hair",100,90,"A neat closure installation and finishing.","homeHair"],["Frontal Install","Hair",150,120,"A frontal installation with careful blending and styling.","gallery27"],["Hair Curling","Hair",80,60,"Beautiful curls to finish your look.","gallery45"],
+ ["Gel Polish","Nails",50,45,"A glossy gel polish finish.","homeNails"],["Short Acrylic Set","Nails",150,105,"A short acrylic set shaped and finished to your preference.","gallery44"],["Medium Acrylic Set","Nails",170,120,"A medium-length acrylic set with a polished finish.","gallery24"]
  ];
  const box=$("#booking-services"), selected=$("#selected-services"), modal=$("#service-modal");let activeStep=1, chosenService=null, chosenDate="", chosenTime="", month=new Date();month.setDate(1);
  const fmt=n=>`GH₵${Number(n).toFixed(2)}`, duration=m=>m>=60?`${Math.floor(m/60)} hr${m%60?` ${m%60} min`:""}`:`${m} min`;
@@ -135,7 +147,7 @@ function booking(){
  const dateInput=$("#appointment-date"),timeInput=$("#appointment-time"),cal=$("#calendar-grid"),monthLabel=$("#calendar-month");
  const pad=n=>String(n).padStart(2,"0"),keyFor=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
  function dayAvailable(d){const today=new Date();today.setHours(0,0,0,0);return d>=today&&availableWeekdays.includes(d.getDay());}
- function drawCalendar(){monthLabel.textContent=month.toLocaleDateString("en-GH",{month:"long",year:"numeric"});const offset=(month.getDay()+6)%7,days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();cal.innerHTML="";for(let i=0;i<offset;i++){const blank=document.createElement("span");blank.className="calendar-blank";cal.append(blank)}for(let d=1;d<=days;d++){const date=new Date(month.getFullYear(),month.getMonth(),d),key=keyFor(date),ok=dayAvailable(date),btn=document.createElement("button");btn.type="button";btn.textContent=d;btn.disabled=!ok;btn.className=ok?"date-available":"date-unavailable";if(key===chosenDate)btn.classList.add("date-selected");btn.addEventListener("click",()=>{chosenDate=key;chosenTime="";dateInput.value=key;timeInput.value="";drawCalendar();drawTimes()});cal.append(btn)}}
+ function drawCalendar(){monthLabel.textContent=month.toLocaleDateString("en-GH",{month:"long",year:"numeric"});const offset=(month.getDay()+6)%7,days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();cal.innerHTML="";for(let i=0;i<offset;i++){const blank=document.createElement("span");blank.className="calendar-blank";cal.append(blank)}for(let d=1;d<=days;d++){const date=new Date(month.getFullYear(),month.getMonth(),d),key=keyFor(date),ok=dayAvailable(date),btn=document.createElement("button");btn.type="button";btn.textContent=d;btn.disabled=!ok;btn.className=ok?"date-available":"date-unavailable";const today=new Date();if(key===keyFor(today))btn.classList.add("date-today");if(key===chosenDate)btn.classList.add("date-selected");btn.addEventListener("click",()=>{chosenDate=key;chosenTime="";dateInput.value=key;timeInput.value="";drawCalendar();drawTimes()});cal.append(btn)}}
  function drawTimes(){const holder=$("#time-slots");$("#time-heading").textContent=chosenDate?new Date(`${chosenDate}T12:00:00`).toLocaleDateString("en-GH",{weekday:"long",day:"numeric",month:"long"}):"Choose a date first";if(!chosenDate){holder.innerHTML='<p class="time-empty">Your available times will appear here.</p>';return}holder.innerHTML=timeOptions.map(t=>`<button type="button" class="time-slot ${chosenTime===t?"selected":""}" data-time="${t}">${new Date(`2000-01-01T${t}`).toLocaleTimeString("en-GH",{hour:"numeric",minute:"2-digit"})}</button>`).join("");}
  $("#month-prev").addEventListener("click",()=>{const now=new Date();now.setDate(1);if(month<=now)return;month.setMonth(month.getMonth()-1);drawCalendar()});$("#month-next").addEventListener("click",()=>{month.setMonth(month.getMonth()+1);drawCalendar()});$("#time-slots").addEventListener("click",e=>{const b=e.target.closest("[data-time]");if(!b)return;chosenTime=b.dataset.time;timeInput.value=chosenTime;drawTimes()});drawCalendar();drawTimes();
  form.querySelectorAll('input[name="location"]').forEach(r=>r.addEventListener("change",()=>{$("#home-address-wrap").hidden=form.querySelector('input[name="location"]:checked').value!=="Home Service"}));
@@ -147,4 +159,4 @@ function booking(){
  updateProgress();
 }
 
-header();footer();applyImages();menuHover();renderProducts();renderLookbook();booking();
+header();footer();applyImages();menuHover();renderProducts();renderLookbook();productSpotlight();booking();

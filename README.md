@@ -4,18 +4,18 @@ A feminine, mobile-first multi-page website concept for Cisca Makeovers.
 
 ## Files
 
-- `index.html` — homepage
-- `services.html` — Beauty Studio services and supplied prices
-- `booking.html` — appointment diary interface demonstration
-- `shop.html` — searchable catalogue of all 163 supplied products
-- `academy.html` — training programmes and student resource information
-- `lookbook.html` — filterable visual portfolio
-- `about.html` — brand story
-- `contact.html` — contact details
-- `styles.css` — shared responsive design system
-- `script.js` — shared navigation, rendering and page interactions
-- `images.js` — central image directory for the entire website
-- `images/brand/` — supplied Cisca Makeovers logo and photography (all included)
+- `index.html` - homepage
+- `services.html` - Beauty Studio services and supplied prices
+- `booking.html` - appointment diary interface demonstration
+- `shop.html` - searchable catalogue of all 163 supplied products
+- `academy.html` - training programmes and student resource information
+- `lookbook.html` - filterable visual portfolio
+- `about.html` - brand story
+- `contact.html` - contact details
+- `styles.css` - shared responsive design system
+- `script.js` - shared navigation, rendering and page interactions
+- `images.js` - central image directory for the entire website
+- `images/brand/` - supplied Cisca Makeovers logo and photography (all included)
 
 ## Run locally
 
