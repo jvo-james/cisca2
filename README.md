@@ -15,7 +15,7 @@ A feminine, mobile-first multi-page website concept for Cisca Makeovers.
 - `styles.css` — shared responsive design system
 - `script.js` — shared navigation, rendering and page interactions
 - `images.js` — central image directory for the entire website
-- `images/` — place local image assets here when ready
+- `images/brand/` — supplied Cisca Makeovers logo and photography (all included)
 
 ## Run locally
 
@@ -29,15 +29,11 @@ python -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
-## Replacing photographs
+## Brand photography
 
-All image references are centralised in `images.js`. Replace the Unsplash URLs with local paths such as:
+The supplied logo and all supplied photography are included in `images/brand/`. The `hero.jpeg` file is used for the homepage hero. The remaining supplied images are used throughout the site, including the lookbook. The shop catalogue retains its existing Unsplash product photography for now.
 
-```js
-homeHero: "./images/home-hero.webp"
-```
-
-Keep the existing property names. The pages use those keys to load images.
+All image references are centralised in `images.js`. Keep the existing property names when changing image assignments.
 
 ## Important implementation note
 

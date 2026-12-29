@@ -15,19 +15,31 @@ const image = (key)=>images[key] || images.homeHero;
 function header(){
  const target=$("#site-header"); if(!target)return;
  target.innerHTML=`<header class="site-header" id="main-header">
-  <button class="mobile-menu-button" id="mobile-menu-toggle" aria-label="Open navigation"><i class="fa-solid fa-bars-staggered"></i></button>
-  <nav class="nav-left"><a href="index.html">Home</a><a href="services.html">Services</a><a href="shop.html">Shop</a></nav>
-  <a class="brand-mark" href="index.html">CISCA<span>MAKEOVERS</span></a>
-  <nav class="nav-right"><a class="desktop-link" href="about.html">Our story</a><a class="desktop-link" href="contact.html">Contact</a><a class="icon-link" href="shop.html" aria-label="Shopping bag"><i class="fa-solid fa-bag-shopping"></i></a></nav>
- </header><nav class="mobile-menu" id="mobile-menu"><a href="index.html">Home</a><a href="services.html">Services</a><a href="shop.html">Shop</a><a href="academy.html">Cisca Academy</a><a href="lookbook.html">Lookbook</a><a href="about.html">Our story</a><a href="contact.html">Contact</a><a href="booking.html">Book an appointment</a></nav>`;
- const head=$("#main-header"), menu=$("#mobile-menu");
- $("#mobile-menu-toggle").addEventListener("click",()=>{menu.classList.toggle("open");$("#mobile-menu-toggle i").className=menu.classList.contains("open")?"fa-solid fa-xmark":"fa-solid fa-bars-staggered";});
+  <button class="mobile-menu-button" id="mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  <nav class="nav-left" aria-label="Primary navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="shop.html">Shop</a><a href="academy.html">Academy</a><a href="lookbook.html">Lookbook</a></nav>
+  <a class="brand-mark" href="index.html" aria-label="Cisca Makeovers home"><img src="${image("logo")}" alt="Cisca Makeovers"></a>
+  <nav class="nav-right" aria-label="Secondary navigation"><a class="desktop-link" href="about.html">Our story</a><a class="desktop-link" href="contact.html">Contact</a><a class="button button-dark header-book" href="booking.html">Book now</a></nav>
+ </header>
+ <div class="drawer-scrim" id="drawer-scrim"></div>
+ <aside class="mobile-drawer" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
+  <div class="drawer-top"><span>MENU</span><button type="button" id="drawer-close" aria-label="Close navigation">×</button></div>
+  <a href="index.html"><span>01</span>Home</a><a href="services.html"><span>02</span>Services</a><a href="academy.html"><span>03</span>Academy</a><a href="lookbook.html"><span>04</span>Lookbook</a><a href="about.html"><span>05</span>Our story</a><a href="contact.html"><span>06</span>Contact</a><a href="shop.html"><span>07</span>Shop</a>
+  <a class="drawer-book" href="booking.html">Book an appointment <span>↗</span></a>
+  <p class="drawer-foot">CISCA MAKEOVERS · GHANA</p>
+ </aside>`;
+ const head=$("#main-header"), menu=$("#mobile-menu"), scrim=$("#drawer-scrim"), toggle=$("#mobile-menu-toggle");
+ const close=()=>{menu.classList.remove("open");scrim.classList.remove("open");menu.setAttribute("aria-hidden","true");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation");toggle.innerHTML='<i class="fa-solid fa-bars"></i>';document.body.classList.remove("drawer-open")};
+ const open=()=>{menu.classList.add("open");scrim.classList.add("open");menu.setAttribute("aria-hidden","false");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Close navigation");toggle.innerHTML='<i class="fa-solid fa-xmark"></i>';document.body.classList.add("drawer-open")};
+ toggle.addEventListener("click",()=>menu.classList.contains("open")?close():open());
+ scrim.addEventListener("click",close);$("#drawer-close").addEventListener("click",close);
+ menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
  let last=window.scrollY;
- window.addEventListener("scroll",()=>{const y=window.scrollY;head.classList.toggle("scrolled",y>25);if(y>120&&y>last+4){head.classList.add("hidden");menu.classList.remove("open")}else if(y<last-4){head.classList.remove("hidden")}last=y;},{passive:true});
+ window.addEventListener("scroll",()=>{const y=window.scrollY;head.classList.toggle("scrolled",y>25);if(y>120&&y>last+4&&!menu.classList.contains("open"))head.classList.add("hidden");else if(y<last-4)head.classList.remove("hidden");last=y;},{passive:true});
 }
 function footer(){
  const target=$("#site-footer");if(!target)return;
- target.innerHTML=`<footer class="site-footer"><div class="footer-top"><div><a class="footer-brand" href="index.html">CISCA<span>MAKEOVERS</span></a><p class="footer-intro">Beauty services, practical education and the little things that make getting ready feel good.</p></div><div class="footer-col"><h4>Find your thing</h4><a href="services.html">Beauty Studio</a><a href="academy.html">Cisca Academy</a><a href="shop.html">Beauty Shop</a><a href="lookbook.html">Lookbook</a></div><div class="footer-col"><h4>Say hello</h4><a href="tel:0594186445">059 418 6445</a><a href="https://wa.me/233594186445" target="_blank" rel="noreferrer">WhatsApp us</a><a href="mailto:hello@ciscamakeovers.com">Email Cisca</a></div><div class="footer-col"><h4>Follow along</h4><a href="https://instagram.com/cisca.makeovers" target="_blank" rel="noreferrer">Instagram <i class="fa-brands fa-instagram"></i></a><a href="https://youtube.com/@Cisca.makeovers" target="_blank" rel="noreferrer">YouTube</a><a href="https://pinterest.com/CiscaMakeovers" target="_blank" rel="noreferrer">Pinterest</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Cisca Makeovers</span><span>Made with care in Ghana</span></div></footer>`;
+ target.innerHTML=`<footer class="site-footer"><div class="footer-top"><div><a class="footer-brand" href="index.html" aria-label="Cisca Makeovers home"><img src="${image("logo")}" alt="Cisca Makeovers"></a><p class="footer-intro">Beauty services, practical education and the little things that make getting ready feel good.</p></div><div class="footer-col"><h4>Find your thing</h4><a href="services.html">Beauty Studio</a><a href="academy.html">Cisca Academy</a><a href="shop.html">Beauty Shop</a><a href="lookbook.html">Lookbook</a></div><div class="footer-col"><h4>Say hello</h4><a href="tel:0594186445">059 418 6445</a><a href="https://wa.me/233594186445" target="_blank" rel="noreferrer">WhatsApp us</a><a href="mailto:hello@ciscamakeovers.com">Email Cisca</a></div><div class="footer-col"><h4>Follow along</h4><a href="https://instagram.com/cisca.makeovers" target="_blank" rel="noreferrer">Instagram <i class="fa-brands fa-instagram"></i></a><a href="https://youtube.com/@Cisca.makeovers" target="_blank" rel="noreferrer">YouTube</a><a href="https://pinterest.com/CiscaMakeovers" target="_blank" rel="noreferrer">Pinterest</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Cisca Makeovers</span><span>Made with care in Ghana</span></div></footer>`;
 }
 function applyImages(){ $$("[data-image]").forEach(el=>{const key=el.dataset.image;if(image(key))el.src=image(key)}); }
 function menuHover(){const img=$("#menu-photo");if(!img)return;$$("[data-menu-image]").forEach(link=>{link.addEventListener("mouseenter",()=>img.src=image(link.dataset.menuImage));link.addEventListener("focus",()=>img.src=image(link.dataset.menuImage));});}
@@ -43,8 +55,54 @@ function renderProducts(){
 }
 function renderLookbook(){
  const grid=$("#lookbook-grid");if(!grid)return;
- const entries=[["lookbook01","Beauty"],["lookbook02","Birthday"],["lookbook03","Graduation"],["lookbook04","Wedding"],["lookbook05","Photoshoot"],["lookbook06","Nails"],["lookbook07","Lashes"],["lookbook08","Hair"],["homeBrows","Brows"],["academyClass","Academy & Studio"],["homeBeautyWall3","Beauty"],["homeBeautyWall4","Beauty"]];
- const cats=["All","Graduation","Birthday","Wedding","Matriculation","Photoshoot","Beauty","Brows","Lashes","Nails","Hair","Academy & Studio"];
+ const entries=[
+  ["gallery01","Birthday"],
+  ["gallery02","Bridal"],
+  ["gallery03","Brows"],
+  ["gallery04","Beauty looks"],
+  ["gallery05","Beauty looks"],
+  ["gallery06","Beauty looks"],
+  ["gallery07","Beauty looks"],
+  ["gallery08","Beauty looks"],
+  ["gallery09","Beauty looks"],
+  ["gallery10","Academy"],
+  ["gallery11","Academy"],
+  ["gallery12","Beauty looks"],
+  ["gallery13","Beauty looks"],
+  ["gallery14","Beauty looks"],
+  ["gallery15","Beauty looks"],
+  ["gallery16","Beauty looks"],
+  ["gallery17","Beauty looks"],
+  ["gallery18","Beauty looks"],
+  ["gallery19","Beauty looks"],
+  ["gallery20","Beauty looks"],
+  ["gallery21","Beauty looks"],
+  ["gallery22","Beauty looks"],
+  ["gallery23","Beauty looks"],
+  ["gallery24","Engagement"],
+  ["gallery25","Graduation"],
+  ["gallery26","Hair"],
+  ["gallery27","Cisca"],
+  ["gallery28","Lashes"],
+  ["gallery30","Beauty looks"],
+  ["gallery31","Beauty looks"],
+  ["gallery32","Beauty looks"],
+  ["gallery33","Beauty looks"],
+  ["gallery34","Beauty looks"],
+  ["gallery35","Beauty looks"],
+  ["gallery36","Beauty looks"],
+  ["gallery37","Beauty looks"],
+  ["gallery38","Beauty looks"],
+  ["gallery39","Beauty looks"],
+  ["gallery40","Beauty looks"],
+  ["gallery41","Beauty looks"],
+  ["gallery42","Makeup"],
+  ["gallery43","Graduation"],
+  ["gallery44","Nails"],
+  ["gallery45","Photoshoot"],
+  ["gallery46","Studio"]
+ ];
+ const cats=["All","Beauty looks","Cisca","Studio","Academy","Bridal","Birthday","Graduation","Engagement","Photoshoot","Hair","Brows","Lashes","Makeup","Nails"];
  const tabs=$("#lookbook-tabs"), modal=$("#lookbook-modal");tabs.innerHTML=cats.map((c,i)=>`<button class="category-tab ${i===0?"active":""}" data-look-category="${c}">${c}</button>`).join("");
  function show(k,c,i){$("#lookbook-modal-image").src=image(k);$("#lookbook-modal-image").alt=`${c} look from Cisca Makeovers`;$("#lookbook-modal-category").textContent=c;$("#lookbook-modal-title").textContent=["A look to remember","A little Cisca magic","One of our favourite looks"][i%3];modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");}
  function close(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");}
