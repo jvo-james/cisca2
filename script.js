@@ -100,9 +100,10 @@ function renderLookbook(){
   ["gallery43","Graduation"],
   ["gallery44","Nails"],
   ["gallery45","Photoshoot"],
-  ["gallery46","Studio"]
+  ["gallery46","Studio"],
+  ["gallery47","Wedding"]
  ];
- const cats=["All","Beauty looks","Cisca","Studio","Training","Bridal","Birthday","Graduation","Engagement","Photoshoot","Hair","Brows","Lashes","Makeup","Nails"];
+ const cats=["All","Beauty looks","Cisca","Studio","Training","Bridal","Wedding","Birthday","Graduation","Engagement","Photoshoot","Hair","Brows","Lashes","Makeup","Nails"];
  const tabs=$("#lookbook-tabs"), modal=$("#lookbook-modal");tabs.innerHTML=cats.map((c,i)=>`<button class="category-tab ${i===0?"active":""}" data-look-category="${c}">${c}</button>`).join("");
  function show(k,c,i){$("#lookbook-modal-image").src=image(k);$("#lookbook-modal-image").alt=`${c} look from Cisca Makeovers`;$("#lookbook-modal-category").textContent=c;$("#lookbook-modal-title").textContent=["A look to remember","A little Cisca magic","One of our favourite looks"][i%3];modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");}
  function close(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");}

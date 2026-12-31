@@ -193,3 +193,44 @@ body.drawer-open{overflow:hidden}
  .homepage #menu-photo.menu-photo-homeLashes{object-position:center 40%;transform:rotate(2deg) scale(1.45)}
  .homepage #menu-photo.menu-photo-homeHair{object-position:center 18%;transform:rotate(2deg) scale(1.3)}
 }
+
+
+/* Follow-up image framing: keep faces in view across screen sizes. */
+.lookbook-tile img,
+#lookbook-modal-image {
+  object-position: center 18%;
+}
+img[data-image] {
+  object-position: center 18%;
+}
+.homepage .menu-link[data-menu-image="homeHair"] .menu-thumb {
+  object-position: center 30%;
+  transform: scale(1.52);
+}
+.homepage .lookbook-collage [data-image="homeHair"] {
+  object-position: center 30%;
+  transform: scale(1.38);
+}
+.homepage #menu-photo.menu-photo-homeHair {
+  object-position: center 30%;
+  transform: rotate(2deg) scale(1.42);
+}
+@media (max-width: 760px) {
+  .lookbook-tile img,
+  #lookbook-modal-image,
+  img[data-image] {
+    object-position: center 16%;
+  }
+  .homepage .menu-link[data-menu-image="homeHair"] .menu-thumb {
+    object-position: center 32%;
+    transform: scale(1.62);
+  }
+  .homepage .lookbook-collage [data-image="homeHair"] {
+    object-position: center 32%;
+    transform: scale(1.48);
+  }
+  .homepage #menu-photo.menu-photo-homeHair {
+    object-position: center 32%;
+    transform: rotate(2deg) scale(1.5);
+  }
+}
