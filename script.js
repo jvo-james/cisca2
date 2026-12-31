@@ -42,12 +42,12 @@ function footer(){
  target.innerHTML=`<footer class="site-footer"><div class="footer-top"><div><a class="footer-brand" href="index.html" aria-label="Cisca Makeovers home"><img src="${image("logo")}" alt="Cisca Makeovers"></a><p class="footer-intro">Beauty services, practical education and the little things that make getting ready feel good.</p></div><div class="footer-col"><h4>Find your thing</h4><a href="services.html">Beauty Studio</a><a href="academy.html">Cisca Makeovers Training</a><a href="shop.html">Beauty Shop</a><a href="lookbook.html">Lookbook</a></div><div class="footer-col"><h4>Say hello</h4><a href="tel:0594186445">059 418 6445</a><a href="https://wa.me/233594186445" target="_blank" rel="noreferrer">WhatsApp us</a><a href="mailto:hello@ciscamakeovers.com">Email Cisca</a></div><div class="footer-col"><h4>Follow along</h4><a href="https://instagram.com/cisca.makeovers" target="_blank" rel="noreferrer">Instagram <i class="fa-brands fa-instagram"></i></a><a href="https://youtube.com/@Cisca.makeovers" target="_blank" rel="noreferrer">YouTube</a><a href="https://pinterest.com/CiscaMakeovers" target="_blank" rel="noreferrer">Pinterest</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Cisca Makeovers</span><span>Made with care in Ghana</span></div></footer>`;
 }
 function applyImages(){ $$("[data-image]").forEach(el=>{const key=el.dataset.image;if(image(key))el.src=image(key)}); }
-function menuHover(){const img=$("#menu-photo");if(!img)return;$$("[data-menu-image]").forEach(link=>{link.addEventListener("mouseenter",()=>img.src=image(link.dataset.menuImage));link.addEventListener("focus",()=>img.src=image(link.dataset.menuImage));});}
+function menuHover(){const img=$("#menu-photo");if(!img)return;const show=key=>{img.src=image(key);img.className=img.className.replace(/menu-photo-home\w+/g,"").trim()+` menu-photo-${key}`;};show("homeMakeup");$$("[data-menu-image]").forEach(link=>{link.addEventListener("mouseenter",()=>show(link.dataset.menuImage));link.addEventListener("focus",()=>show(link.dataset.menuImage));});}
 function renderProducts(){
  const grid=$("#product-grid");if(!grid)return;
  const tabs=$$(".category-tab");let active="All",term="";
  function paint(){const list=productNames.filter(([cat,name])=>(active==="All"||cat===active)&&name.toLowerCase().includes(term.toLowerCase()));
- grid.innerHTML=list.map(([cat,name],i)=>`<article class="product-card"><div class="product-visual"><img src="${categoryImages[cat]}" alt="${name}" loading="lazy"><span class="sold-label">Sold out</span></div><div class="product-info"><h3>${name}</h3><p>${cat}</p><div class="sold-copy">Currently unavailable</div></div></article>`).join("")||`<div class="product-empty">Nothing found. Try another search.</div>`;
+ grid.innerHTML=list.map(([cat,name])=>`<a class="product-card" href="product.html?name=${encodeURIComponent(name)}"><div class="product-visual"><img src="${categoryImages[cat]}" alt="${name}" loading="lazy"><span class="sold-label">Sold out</span></div><div class="product-info"><h3>${name}</h3><p>${cat}</p><div class="sold-copy">Currently unavailable</div></div></a>`).join("")||`<div class="product-empty">Nothing found. Try another search.</div>`;
  $("#product-count").textContent=`${list.length} products`;
  }
  tabs.forEach(t=>t.addEventListener("click",()=>{tabs.forEach(x=>x.classList.remove("active"));t.classList.add("active");active=t.dataset.category;paint()}));
@@ -84,18 +84,18 @@ function renderLookbook(){
   ["gallery26","Hair"],
   ["gallery27","Cisca"],
   ["gallery28","Lashes"],
-  ["gallery30","Beauty looks"],
+  ["gallery30","Graduation"],
   ["gallery31","Beauty looks"],
-  ["gallery32","Beauty looks"],
-  ["gallery33","Beauty looks"],
-  ["gallery34","Beauty looks"],
-  ["gallery35","Beauty looks"],
-  ["gallery36","Beauty looks"],
-  ["gallery37","Beauty looks"],
-  ["gallery38","Beauty looks"],
+  ["gallery32","Graduation"],
+  ["gallery33","Graduation"],
+  ["gallery34","Graduation"],
+  ["gallery35","Graduation"],
+  ["gallery36","Graduation"],
+  ["gallery37","Graduation"],
+  ["gallery38","Graduation"],
   ["gallery39","Beauty looks"],
-  ["gallery40","Beauty looks"],
-  ["gallery41","Beauty looks"],
+  ["gallery40","Graduation"],
+  ["gallery41","Graduation"],
   ["gallery42","Makeup"],
   ["gallery43","Graduation"],
   ["gallery44","Nails"],
@@ -123,6 +123,15 @@ function productSpotlight(){
  setActive(0,false);
 }
 
+function renderProductDetail(){
+ const root=$("#product-detail");if(!root)return;
+ const name=new URLSearchParams(location.search).get("name")||"Beauty essential";
+ const entry=productNames.find(([,n])=>n.toLowerCase()===name.toLowerCase());
+ const category=entry?.[0]||"Beauty";
+ const imageSrc=categoryImages[category]||images.productFoundation;
+ root.innerHTML=`<div class="product-detail-image"><img src="${imageSrc}" alt="${name}"><span class="sold-label">Sold out</span></div><div class="product-detail-copy"><p class="eyebrow">${category}</p><h1>${name}</h1><p>This item is part of the Cisca Makeovers beauty collection. It is currently sold out and cannot be purchased.</p><p class="product-detail-status">Currently sold out</p><a class="button button-dark" href="shop.html">Back to the shop</a></div>`;
+ document.title=`${name} | Cisca Makeovers`;
+}
 function booking(){
  const form=$("#booking-form");if(!form)return;
  const services=[
@@ -159,4 +168,4 @@ function booking(){
  updateProgress();
 }
 
-header();footer();applyImages();menuHover();renderProducts();renderLookbook();productSpotlight();booking();
+header();footer();applyImages();menuHover();renderProducts();renderProductDetail();renderLookbook();productSpotlight();booking();

@@ -19,7 +19,7 @@ export const images = {
   serviceHair: "images/brand/hair.webp",
   serviceLashes: "images/brand/lashes.jpeg",
   serviceBrows: "images/brand/brows.webp",
-  aboutOwner: "images/brand/cisca1.jpeg",
+  aboutOwner: "images/brand/client-02.webp",
   aboutStudio: "images/brand/studio.webp",
   academy: "images/brand/studio.jpeg",
   academyClass: "images/brand/classroom-02.webp",

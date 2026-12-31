@@ -153,3 +153,43 @@ body.drawer-open{overflow:hidden}
 
 .spotlight-controls>button{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .calendar-top button{width:auto;min-width:64px;padding:0 12px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+
+/* Brand wordmark refinements */
+.brand-mark{display:flex;flex-direction:column;align-items:center;gap:0;letter-spacing:0;line-height:1}
+.brand-mark .brand-cisca{font-family:var(--display);font-size:23px;font-weight:600;letter-spacing:.16em;line-height:.95}
+.brand-mark .brand-makeovers{font-size:8px;letter-spacing:.42em;font-weight:700;margin-top:5px;padding-left:.42em}
+.brand-mark:hover .brand-cisca{color:var(--pink-deep)}
+/* Product cards lead to their sold-out detail page */
+.product-card{display:block;color:inherit;cursor:pointer;transition:transform .2s}
+.product-card:hover{transform:translateY(-4px)}
+.product-card:focus-visible{outline:2px solid var(--pink-deep);outline-offset:4px}
+.product-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:clamp(35px,7vw,100px);align-items:center;min-height:70vh;padding-top:125px}
+.product-detail-image{height:min(620px,65vh);min-height:360px;background:var(--pink-light);padding:18px;position:relative}
+.product-detail-image img{mix-blend-mode:multiply}
+.product-detail-copy h1{font-size:clamp(48px,7vw,86px);line-height:.92;letter-spacing:-.07em;margin:0 0 22px}
+.product-detail-copy>p:not(.eyebrow){max-width:420px;color:var(--muted)}
+.product-detail-status{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pink-deep);margin:25px 0}
+.homepage .menu-link[data-menu-image="homeLashes"] .menu-thumb{object-position:center 48%;transform:scale(1.35)}
+.homepage .menu-link[data-menu-image="homeHair"] .menu-thumb{object-position:center 28%;transform:scale(1.22)}
+.homepage .lookbook-collage [data-image="homeLashes"]{object-position:center 48%;transform:scale(1.25)}
+.homepage .lookbook-collage [data-image="homeHair"]{object-position:center 24%;transform:scale(1.16)}
+@media(max-width:760px){
+ .brand-mark .brand-cisca{font-size:20px}
+ .brand-mark .brand-makeovers{font-size:7px;letter-spacing:.35em}
+ .academy-image{height:390px;min-height:390px;overflow:hidden}
+ .academy-image img{object-position:center 12%;object-fit:cover}
+ .homepage .menu-link[data-menu-image="homeLashes"] .menu-thumb{object-position:center 42%;transform:scale(1.5)}
+ .homepage .menu-link[data-menu-image="homeHair"] .menu-thumb{object-position:center 22%;transform:scale(1.38)}
+ .homepage .lookbook-collage [data-image="homeLashes"]{object-position:center 42%;transform:scale(1.35)}
+ .homepage .lookbook-collage [data-image="homeHair"]{object-position:center 20%;transform:scale(1.25)}
+ .product-detail{grid-template-columns:1fr;padding-top:115px;min-height:0}
+ .product-detail-image{height:420px;min-height:0}
+}
+
+.homepage #menu-photo.menu-photo-homeLashes{object-position:center 43%;transform:rotate(2deg) scale(1.35)}
+.homepage #menu-photo.menu-photo-homeHair{object-position:center 20%;transform:rotate(2deg) scale(1.2)}
+@media(max-width:760px){
+ .homepage #menu-photo.menu-photo-homeLashes{object-position:center 40%;transform:rotate(2deg) scale(1.45)}
+ .homepage #menu-photo.menu-photo-homeHair{object-position:center 18%;transform:rotate(2deg) scale(1.3)}
+}
