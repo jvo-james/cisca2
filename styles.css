@@ -234,3 +234,16 @@ img[data-image] {
     transform: rotate(2deg) scale(1.5);
   }
 }
+
+
+/* Brows service image: keep both brows clearly framed on narrow screens. */
+.service-row#brows .service-row-image { overflow: hidden; }
+.service-row#brows .service-row-image img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 48%;
+}
+@media (max-width: 760px) {
+  .service-row#brows .service-row-image { height: 285px; }
+  .service-row#brows .service-row-image img {
+    object-position: center 48%; transform: scale(1.22);
+  }
+}
